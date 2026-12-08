@@ -1,0 +1,1051 @@
+{
+  "description": "Source-weighted chemistry text CLM manifest.",
+  "loss_mode": "clm",
+  "reader_requirements": {
+    "csv_text_requires_text_column": true,
+    "include_text_csv": false,
+    "must_not_silently_skip_csv": true,
+    "source_weighted_sampling": true
+  },
+  "source_weights": {
+    "chebi_wikidata": 0.1,
+    "chembl_assay": 0.18,
+    "chembl_properties": 0.18,
+    "ord_uspto": 0.07,
+    "other": 0.05,
+    "pubmed_high_score": 0.05,
+    "target_cards": 0.25,
+    "target_rationale": 0.12
+  },
+  "splits": {
+    "test": [
+      {
+        "estimated_records_sample": 547,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/A_Bucket/chebi/chebi.jsonl",
+        "source_groups_sample": [
+          "chebi_wikidata"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 477,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/A_Bucket/chembl_indication/indication.jsonl",
+        "source_groups_sample": [
+          "chembl_properties"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 69,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/A_Bucket/chembl_mechanism/mechanism.jsonl",
+        "source_groups_sample": [
+          "chembl_properties"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 6552,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/A_Bucket/chembl_properties/properties.jsonl",
+        "source_groups_sample": [
+          "chembl_properties"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 5527,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/A_Bucket/wikidata/wikidata.jsonl",
+        "source_groups_sample": [
+          "chebi_wikidata"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 6113,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/B_Bucket/chembl_assay/assay.jsonl",
+        "source_groups_sample": [
+          "chembl_assay"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 24248,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/B_Bucket/ord/ord.jsonl",
+        "source_groups_sample": [
+          "ord_uspto"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 11361,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/B_Bucket/uspto/uspto.jsonl",
+        "source_groups_sample": [
+          "ord_uspto"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 27,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/C_Bucket/chmo/chmo.jsonl",
+        "source_groups_sample": [
+          "other"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 143,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/C_Bucket/goldbook/iupac.jsonl",
+        "source_groups_sample": [
+          "other"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 12,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/C_Bucket/rxno/rxno.jsonl",
+        "source_groups_sample": [
+          "other"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 176,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/C_Bucket/wikipedia/wikipedia.jsonl",
+        "source_groups_sample": [
+          "other"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 863,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/D_Bucket/chembl_document_abstract/document_abstruct.jsonl",
+        "source_groups_sample": [
+          "pubmed_high_score"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 10567,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/D_Bucket/pubmed/pubmed.jsonl",
+        "source_groups_sample": [
+          "pubmed_high_score"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 700,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/E_Bucket/e1_target_function_cards.jsonl",
+        "source_groups_sample": [
+          "target_cards"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 79,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/E_Bucket/e2_target_ligand_pharmacology_cards.jsonl",
+        "source_groups_sample": [
+          "target_cards"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 112,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/E_Bucket/e3_assay_pharmacology_terminology_cards.jsonl",
+        "source_groups_sample": [
+          "other"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 401,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/E_Bucket/e4_target_class_and_pocket_concept_cards.jsonl",
+        "source_groups_sample": [
+          "target_cards"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 186,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/E_Bucket/e5_target_linked_pocket_snippets.jsonl",
+        "source_groups_sample": [
+          "target_cards"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 2012,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/test/E_Bucket/e6_target_rationale_literature.jsonl",
+        "source_groups_sample": [
+          "target_rationale"
+        ],
+        "split": "test",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      }
+    ],
+    "train": [
+      {
+        "estimated_records_sample": 49988,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/A_Bucket/chebi/chebi.jsonl",
+        "source_groups_sample": [
+          "chebi_wikidata"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 50000,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/A_Bucket/chembl_indication/indication.jsonl",
+        "source_groups_sample": [
+          "chembl_properties"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 6410,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/A_Bucket/chembl_mechanism/mechanism.jsonl",
+        "source_groups_sample": [
+          "chembl_properties"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 50000,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/A_Bucket/chembl_properties/properties.jsonl",
+        "source_groups_sample": [
+          "chembl_properties"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 50000,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/A_Bucket/wikidata/wikidata.jsonl",
+        "source_groups_sample": [
+          "chebi_wikidata"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 50000,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/B_Bucket/chembl_assay/assay.jsonl",
+        "source_groups_sample": [
+          "chembl_assay"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 47717,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/B_Bucket/ord/ord.jsonl",
+        "source_groups_sample": [
+          "ord_uspto"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 44149,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/B_Bucket/uspto/uspto.jsonl",
+        "source_groups_sample": [
+          "ord_uspto"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 3075,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/C_Bucket/chmo/chmo.jsonl",
+        "source_groups_sample": [
+          "other"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 13851,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/C_Bucket/iupac/iupac.jsonl",
+        "source_groups_sample": [
+          "other"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 802,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/C_Bucket/rxno/rxno.jsonl",
+        "source_groups_sample": [
+          "other"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 17028,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/C_Bucket/wikipedia/wikipedia.jsonl",
+        "source_groups_sample": [
+          "other"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 47740,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/D_Bucket/chembl_document_abstruct/document_abstruct.jsonl",
+        "source_groups_sample": [
+          "pubmed_high_score"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 43703,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/D_Bucket/pubmed/pubmed.jsonl",
+        "source_groups_sample": [
+          "pubmed_high_score"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 50000,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/E_Bucket/e1_target_function_cards.jsonl",
+        "source_groups_sample": [
+          "target_cards"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 8710,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/E_Bucket/e2_target_ligand_pharmacology_cards.jsonl",
+        "source_groups_sample": [
+          "target_cards"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 10670,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/E_Bucket/e3_assay_pharmacology_terminology_cards.jsonl",
+        "source_groups_sample": [
+          "other"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 39285,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/E_Bucket/e4_target_class_and_pocket_concept_cards.jsonl",
+        "source_groups_sample": [
+          "target_cards"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 18381,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/E_Bucket/e5_target_linked_pocket_snippets.jsonl",
+        "source_groups_sample": [
+          "target_cards"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 42655,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/train/E_Bucket/e6_target_rationale_literature.jsonl",
+        "source_groups_sample": [
+          "target_rationale"
+        ],
+        "split": "train",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      }
+    ],
+    "valid": [
+      {
+        "estimated_records_sample": 536,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/A_Bucket/chebi/chebi.jsonl",
+        "source_groups_sample": [
+          "chebi_wikidata"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 460,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/A_Bucket/chembl_indication/indication.jsonl",
+        "source_groups_sample": [
+          "chembl_properties"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 56,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/A_Bucket/chembl_mechanism/mechanism.jsonl",
+        "source_groups_sample": [
+          "chembl_properties"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 6529,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/A_Bucket/chembl_properties/properties.jsonl",
+        "source_groups_sample": [
+          "chembl_properties"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 5549,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/A_Bucket/wikidata/wikidata.jsonl",
+        "source_groups_sample": [
+          "chebi_wikidata"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 6263,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/B_Bucket/chembl_assay/assay.jsonl",
+        "source_groups_sample": [
+          "chembl_assay"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 25838,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/B_Bucket/ord/ord.jsonl",
+        "source_groups_sample": [
+          "ord_uspto"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 11450,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/B_Bucket/uspto/uspto.jsonl",
+        "source_groups_sample": [
+          "ord_uspto"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 21,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/C_Bucket/chmo/chmo.jsonl",
+        "source_groups_sample": [
+          "other"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 126,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/C_Bucket/goldbook/iupac.jsonl",
+        "source_groups_sample": [
+          "other"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 13,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/C_Bucket/rxno/rxno.jsonl",
+        "source_groups_sample": [
+          "other"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 159,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/C_Bucket/wikipedia/wikipedia.jsonl",
+        "source_groups_sample": [
+          "other"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 820,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/D_Bucket/chembl_document_abstract/document_abstruct.jsonl",
+        "source_groups_sample": [
+          "pubmed_high_score"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 10669,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/D_Bucket/pubmed/pubmed.jsonl",
+        "source_groups_sample": [
+          "pubmed_high_score"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 657,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/E_Bucket/e1_target_function_cards.jsonl",
+        "source_groups_sample": [
+          "target_cards"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 110,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/E_Bucket/e2_target_ligand_pharmacology_cards.jsonl",
+        "source_groups_sample": [
+          "target_cards"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 108,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/E_Bucket/e3_assay_pharmacology_terminology_cards.jsonl",
+        "source_groups_sample": [
+          "other"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 411,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/E_Bucket/e4_target_class_and_pocket_concept_cards.jsonl",
+        "source_groups_sample": [
+          "target_cards"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 178,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/E_Bucket/e5_target_linked_pocket_snippets.jsonl",
+        "source_groups_sample": [
+          "target_cards"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      },
+      {
+        "estimated_records_sample": 1900,
+        "format": "jsonl",
+        "path": "inputs/warmup/source/text/valid/E_Bucket/e6_target_rationale_literature.jsonl",
+        "source_groups_sample": [
+          "target_rationale"
+        ],
+        "split": "valid",
+        "split_strategy": "record_or_path_or_stable_hash",
+        "text_keys": [
+          "text",
+          "content",
+          "abstract",
+          "description",
+          "definition"
+        ]
+      }
+    ]
+  },
+  "task": "text_clm",
+  "template": "<TXT>{text}</TXT>",
+  "version": "molecular_warmup"
+}

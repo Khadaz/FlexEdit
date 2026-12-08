@@ -1,0 +1,135 @@
+{
+  "description": "Streaming canonical SMILES LM data from original CSV files with explicit split filtering.",
+  "loss_mode": "clm",
+  "reader_requirements": {
+    "allow_unknown_split_train": false,
+    "must_filter_set_column": true,
+    "must_not_truncate_smiles": true,
+    "skip_if_token_len_gt_max_len": true
+  },
+  "splits": {
+    "test": [
+      {
+        "format": "csv",
+        "num_rows_estimate": 200000,
+        "path": "inputs/warmup/source/smiles/test/test_000.csv",
+        "path_inferred_split": "test",
+        "set_counts": {
+          "test": 200000
+        },
+        "set_filter": "test",
+        "smiles_column": "smiles",
+        "split_column": "set"
+      }
+    ],
+    "train": [
+      {
+        "format": "csv",
+        "num_rows_estimate": 8573652,
+        "path": "inputs/warmup/source/smiles/train/train_00.csv",
+        "path_inferred_split": "train",
+        "set_filter": "train",
+        "smiles_column": "smiles",
+        "split_column": null
+      },
+      {
+        "format": "csv",
+        "num_rows_estimate": 8572994,
+        "path": "inputs/warmup/source/smiles/train/train_01.csv",
+        "path_inferred_split": "train",
+        "set_filter": "train",
+        "smiles_column": "smiles",
+        "split_column": null
+      },
+      {
+        "format": "csv",
+        "num_rows_estimate": 8573099,
+        "path": "inputs/warmup/source/smiles/train/train_02.csv",
+        "path_inferred_split": "train",
+        "set_filter": "train",
+        "smiles_column": "smiles",
+        "split_column": null
+      },
+      {
+        "format": "csv",
+        "num_rows_estimate": 8572578,
+        "path": "inputs/warmup/source/smiles/train/train_03.csv",
+        "path_inferred_split": "train",
+        "set_filter": "train",
+        "smiles_column": "smiles",
+        "split_column": null
+      },
+      {
+        "format": "csv",
+        "num_rows_estimate": 8573890,
+        "path": "inputs/warmup/source/smiles/train/train_04.csv",
+        "path_inferred_split": "train",
+        "set_filter": "train",
+        "smiles_column": "smiles",
+        "split_column": null
+      },
+      {
+        "format": "csv",
+        "num_rows_estimate": 8572663,
+        "path": "inputs/warmup/source/smiles/train/train_05.csv",
+        "path_inferred_split": "train",
+        "set_filter": "train",
+        "smiles_column": "smiles",
+        "split_column": null
+      },
+      {
+        "format": "csv",
+        "num_rows_estimate": 8573815,
+        "path": "inputs/warmup/source/smiles/train/train_06.csv",
+        "path_inferred_split": "train",
+        "set_filter": "train",
+        "smiles_column": "smiles",
+        "split_column": null
+      },
+      {
+        "format": "csv",
+        "num_rows_estimate": 8573432,
+        "path": "inputs/warmup/source/smiles/train/train_07.csv",
+        "path_inferred_split": "train",
+        "set_filter": "train",
+        "smiles_column": "smiles",
+        "split_column": null
+      },
+      {
+        "format": "csv",
+        "num_rows_estimate": 8572971,
+        "path": "inputs/warmup/source/smiles/train/train_08.csv",
+        "path_inferred_split": "train",
+        "set_filter": "train",
+        "smiles_column": "smiles",
+        "split_column": null
+      },
+      {
+        "format": "csv",
+        "num_rows_estimate": 7716117,
+        "path": "inputs/warmup/source/smiles/train/train_09.csv",
+        "path_inferred_split": "train",
+        "set_filter": "train",
+        "smiles_column": "smiles",
+        "split_column": null
+      }
+    ],
+    "valid": [
+      {
+        "format": "csv",
+        "num_rows_estimate": 200000,
+        "path": "inputs/warmup/source/smiles/val/val_000.csv",
+        "path_inferred_split": "valid",
+        "set_counts": {
+          "valid": 200000
+        },
+        "set_filter": "valid",
+        "smiles_column": "smiles",
+        "split_column": "set"
+      }
+    ]
+  },
+  "task": "smiles_lm",
+  "template": "<SMILES>{smiles}</SMILES>",
+  "version": "molecular_warmup"
+}
