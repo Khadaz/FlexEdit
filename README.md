@@ -8,7 +8,7 @@ FLEX-Edit edits an input molecule to satisfy requested changes in logP, QED, TPS
 | Flexible-Scaffold | Prefer scaffold preservation while allowing structural change |
 | No-Scaffold | Allow scaffold changes while keeping the edit related to the source |
 
-The release includes the code, benchmark evaluation requests, and the final 8B checkpoint from the paper. This repository provides generation, candidate selection, benchmark scoring, and training entry points for warmup, SFT and GRPO. The model is intended for research on descriptor-based molecular editing. Experimental activity, safety and synthesis outcomes require independent testing.
+The release consists of the source code, FLEX-EditBench evaluation requests, and the final 8B checkpoint from the paper. This repository provides generation, candidate selection, and benchmark scoring. The model is intended for research on descriptor-based molecular editing. Experimental activity, safety and synthesis outcomes require independent testing.
 
 ## Install
 
@@ -25,7 +25,7 @@ The pinned RDKit 2023.09.6 environment supports CPU evaluation. For model genera
 python -m pip install -r requirements-model.txt
 ```
 
-The original safetensors export and inference checks used PyTorch 2.2.2. Use PyTorch 2.6 or newer to resume warmup or SFT from a full training checkpoint. See [Training](docs/TRAINING.md#resume-training) for training and recovery instructions.
+The original safetensors export and inference checks used PyTorch 2.2.2.
 
 ## Model and benchmark
 
@@ -74,5 +74,4 @@ The FLEX-Edit source code, documentation, and configuration files are licensed u
 ## Resources
 
 - [Evaluation and metrics](docs/EVALUATION.md)
-- [Training and data preparation](docs/TRAINING.md)
 - [Citation](CITATION.cff)
