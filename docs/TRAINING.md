@@ -1,6 +1,6 @@
 # Training
 
-The paper's 8B model starts from Qwen3-8B-Base, continues with molecular warmup, and is adapted with edit SFT and online GRPO. The data card documents the separate training and evaluation datasets.
+The paper's 8B model starts from Qwen3-8B-Base, continues with molecular warmup, and is adapted with edit SFT and online GRPO. The release provides the final checkpoint and benchmark evaluation requests. The training recipes below use your own training inputs and intermediate checkpoints.
 
 | Starting point | Purpose |
 | --- | --- |
@@ -38,7 +38,7 @@ python merge_checkpoint.py \
 
 The GRPO file contains prompts with source structures, objectives and mode/scaffold metadata. The historical loader consumes the training file to generate online rollouts. The validation asset is recorded for provenance.
 
-Use the supplied SFT model for the original starting point, or point to a new SFT export for a new run. The config pins the paper reward, sampling parameters, LoRA and training budget through the reported checkpoint. With two ranks, group size 8, per-rank prompt batch 2 and accumulation 4, 5,500 trainer microsteps correspond to 1,375 optimizer updates.
+Set the model and tokenizer paths to your SFT export. The config pins the paper reward, sampling parameters, LoRA and training budget through the reported checkpoint. With two ranks, group size 8, per-rank prompt batch 2 and accumulation 4, 5,500 trainer microsteps correspond to 1,375 optimizer updates.
 
 ```bash
 python train_grpo.py --config config/grpo_paper.json \
@@ -76,4 +76,4 @@ python scripts/data/build_grpo_mix.py \
   --src_dir inputs/grpo_base --supp_dir inputs/logp_tpsa_edits --out_dir inputs/grpo
 ```
 
-Rebuilding the curated inputs requires the corresponding upstream snapshots and generated edit assets. The benchmark package supplies evaluation requests and saved predictions.
+Rebuilding the curated inputs requires the corresponding upstream snapshots and generated edit assets.

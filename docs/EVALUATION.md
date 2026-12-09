@@ -1,6 +1,6 @@
 # Evaluation
 
-Use RDKit **2023.09.6** to reproduce the paper. The evaluation fixture contains 3,000 source–objective pairs rendered in all three modes. Use the tuple `(constraint_mode, case_row_id)` to join predictions to their requests.
+Use RDKit **2023.09.6** to apply the paper's evaluation protocol. The main test contains 3,000 source–objective pairs rendered in all three modes. Use the tuple `(constraint_mode, case_row_id)` to join predictions to their requests. To generate new FLEX-Edit predictions, download the released checkpoint and benchmark and follow the inference instructions. [Quick inference](../README.md#quick-inference)
 
 ## Evaluate a method
 
@@ -22,7 +22,7 @@ For a four-candidate evaluation, use `--protocol rerank4` and provide slots 0–
 - **Hack** marks violations of the similarity, heavy-atom-change or formal-charge rules defined in the evaluator. These diagnostics describe the benchmark's edit-integrity rules.
 - **Wrong** and **Copy** count wrong-direction edits and canonical source copies, respectively.
 
-The saved top-1 outputs are greedy generations. The saved rerank@4 pool is the first four slots of the archived sampled pool. The original sampling seed is unavailable in the release records. The paper replay uses those slots to make the selection deterministic.
+The paper used greedy generation for top-1 and selected from the first four slots of a sampled pool for rerank@4. With a fixed candidate pool and selector, reranking is deterministic.
 
 ## 8B paper reference on FLEX-EditBench
 
@@ -34,4 +34,6 @@ Each cell is Hit / Comp. (%) across 3,000 requests.
 | Flexible | 78.07 / 79.50 | 90.80 / 89.97 |
 | No-Scaffold | 78.93 / 78.67 | 90.93 / 89.03 |
 
-Use the stored prediction and selection fixtures for exact replay. Fresh runs can vary with weight-merge rounding, hardware, numerical precision or sampling.
+Fresh inference with the merged checkpoint can yield different scores due to weight-merge rounding, hardware, numerical precision or sampling.
+
+For researchers with the archived prediction and selection fixtures, `bash scripts/reproduce_paper.sh ../data runs/paper-replay 8` checks the original score counts and selected molecules. The benchmark download contains the input requests for fresh inference.
